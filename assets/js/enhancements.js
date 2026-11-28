@@ -84,10 +84,9 @@
   const commands = [
     { label: "Go to Experience", href: "#experience", keys: "experience role job" },
     { label: "Go to Selected work", href: "#work", keys: "work projects case" },
-    { label: "Go to Interactive labs", href: "#labs", keys: "labs demo interactive" },
     { label: "Go to Systems", href: "#systems", keys: "systems operated" },
     { label: "Go to Skills", href: "#skills", keys: "skills radar" },
-    { label: "Go to GitHub live", href: "#github-live", keys: "github repos" },
+    { label: "Go to AAIE story", href: "#aaie-story", keys: "aaie scrub story" },
     { label: "Go to Academics", href: "#education", keys: "education research monash" },
     { label: "Go to Contact", href: "#contact", keys: "contact email" },
     { label: "Download CV", href: "./assets/cv/Khushi_Choubey_CV.pdf", keys: "cv resume pdf", external: true },
@@ -162,21 +161,6 @@
     runPaletteItem(btn);
   });
 
-  /* ---------- Lab notebook tabs ---------- */
-  document.querySelectorAll("[data-lab-tabs]").forEach((tabs) => {
-    const rootEl = tabs.closest(".project-panel, .lab-shell") || tabs.parentElement;
-    tabs.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-tab]");
-      if (!btn || !rootEl) return;
-      const id = btn.dataset.tab;
-      tabs.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      rootEl.querySelectorAll("[data-pane]").forEach((pane) => {
-        pane.classList.toggle("is-active", pane.dataset.pane === id);
-      });
-      playClick();
-    });
-  });
-
   /* ---------- Stack constellation filter ---------- */
   document.querySelectorAll("[data-stack-chip]").forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -212,38 +196,6 @@
     });
   }
 
-  /* ---------- Interactive labs ---------- */
-  const w1 = document.querySelector("[data-demo-w1]");
-  const jsd = document.querySelector("[data-demo-jsd]");
-  const fidelityOut = document.querySelector("[data-demo-fidelity]");
-  const fidelityBar = document.querySelector("[data-demo-fidelity-bar]");
-  const updateFidelity = () => {
-    if (!w1 || !jsd || !fidelityOut) return;
-    const w = Number(w1.value);
-    const j = Number(jsd.value);
-    const score = Math.max(0, Math.min(100, Math.round(100 - w * 35 - j * 55)));
-    fidelityOut.textContent = `${score}/100`;
-    if (fidelityBar) fidelityBar.style.width = `${score}%`;
-    fidelityOut.dataset.level = score >= 75 ? "pass" : score >= 50 ? "warn" : "fail";
-  };
-  w1?.addEventListener("input", updateFidelity);
-  jsd?.addEventListener("input", updateFidelity);
-  updateFidelity();
-
-  const ragAcc = document.querySelector("[data-demo-acc]");
-  const ragLat = document.querySelector("[data-demo-lat]");
-  const ragOut = document.querySelector("[data-demo-rag-out]");
-  const updateRag = () => {
-    if (!ragAcc || !ragLat || !ragOut) return;
-    const acc = Number(ragAcc.value);
-    const lat = Number(ragLat.value);
-    const utility = Math.round(acc * 0.7 + Math.max(0, 100 - lat) * 0.3);
-    ragOut.textContent = `utility ${utility} · accuracy ${acc}% · p95 ${lat}ms`;
-  };
-  ragAcc?.addEventListener("input", updateRag);
-  ragLat?.addEventListener("input", updateRag);
-  updateRag();
-
   /* ---------- Scroll-scrub AAIE story ---------- */
   const scrub = document.querySelector("[data-scrub]");
   const scrubSteps = document.querySelectorAll("[data-scrub-step]");
@@ -261,28 +213,6 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-  }
-
-  /* ---------- GitHub live ---------- */
-  const ghRoot = document.querySelector("[data-github-live]");
-  if (ghRoot) {
-    fetch("https://api.github.com/users/KhushiChoubey26/repos?sort=updated&per_page=6")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((repos) => {
-        const publicRepos = repos.filter((r) => !r.fork).slice(0, 6);
-        ghRoot.innerHTML = publicRepos
-          .map(
-            (r) => `<a class="gh-card" href="${r.html_url}" target="_blank" rel="noopener noreferrer">
-              <strong>${r.name}</strong>
-              <span>${r.description ? r.description.slice(0, 90) : "No description"}</span>
-              <em>${r.language || "code"} · ★ ${r.stargazers_count}</em>
-            </a>`
-          )
-          .join("");
-      })
-      .catch(() => {
-        ghRoot.innerHTML = `<p class="gh-fallback">Couldn’t load live repos. <a href="https://github.com/KhushiChoubey26" target="_blank" rel="noopener noreferrer">Open GitHub →</a></p>`;
-      });
   }
 
   /* ---------- Monash research modal ---------- */

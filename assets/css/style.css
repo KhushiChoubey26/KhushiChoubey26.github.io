@@ -932,6 +932,19 @@ main {
   font-size: 0.95rem;
 }
 
+.panel-grid .text-link,
+.panel-grid button.text-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .panel-grid a {
   color: var(--accent);
   font-weight: 600;
