@@ -9,13 +9,33 @@
   <meta property="og:description" content="Applied ML, MLOps, cloud data systems, and agentic RAG. Master's in Data Science (Distinction). Melbourne, Australia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://khushichoubey26.github.io/">
+  <meta property="og:image" content="https://khushichoubey26.github.io/assets/images/linkedin-featured-portfolio-thumbnail.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=3">
+  <link rel="stylesheet" href="./assets/css/style.css?v=4">
 </head>
 <body>
+
+  <div class="boot" data-boot hidden>
+    <div class="boot-card">
+      <p class="boot-title">mounting portfolio…</p>
+      <p data-boot-line>loading identity graph</p>
+      <p data-boot-line>hydrating case studies</p>
+      <p data-boot-line>attaching command palette · ⌘K</p>
+      <button type="button" class="btn btn-ghost" data-boot-skip>Skip</button>
+    </div>
+  </div>
+
+  <div class="palette" data-palette hidden>
+    <div class="palette-panel" role="dialog" aria-label="Command palette">
+      <input type="search" data-palette-input placeholder="Jump to section, CV, GitHub…" autocomplete="off">
+      <div class="palette-list" data-palette-list></div>
+      <p class="palette-hint">Enter to run · Esc to close · ⌘K / Ctrl+K</p>
+    </div>
+  </div>
   <canvas id="net-canvas" aria-hidden="true"></canvas>
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
@@ -42,6 +62,11 @@
     <div class="header-socials">
       <a href="https://www.linkedin.com/in/khushi-rajendra-choubey-b70469197/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
       <a href="https://github.com/KhushiChoubey26" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+    </div>
+    <div class="header-controls">
+      <button type="button" class="icon-btn" data-palette-open title="Command palette (⌘K)">⌘K</button>
+      <button type="button" class="icon-btn" data-theme-toggle title="Toggle theme">Theme</button>
+      <button type="button" class="icon-btn" data-sound-toggle aria-pressed="false" title="UI sound off by default">Sound</button>
     </div>
     <a class="btn btn-ghost header-cv" href="./assets/cv/Khushi_Choubey_CV.pdf" download="Khushi_Choubey_CV.pdf">CV</a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
@@ -153,6 +178,35 @@
       </div>
     </section>
 
+
+    <section class="section systems" id="systems">
+      <div class="section-head reveal">
+        <h2>Systems I’ve operated</h2>
+        <p class="section-kicker"><code>// inventory · hover for detail</code></p>
+      </div>
+      <div class="systems-grid reveal">
+        <article class="system-card" tabindex="0"><h3>ELT contracts</h3><p>Azure ADF / Data Lake Gen2 and GCP Dataflow paths with schema validation before warehouse loads.</p></article>
+        <article class="system-card" tabindex="0"><h3>Model eval harnesses</h3><p>Cross-validation, fidelity gates (W₁ / JSD), and accuracy–latency benches before promote.</p></article>
+        <article class="system-card" tabindex="0"><h3>Explainability hooks</h3><p>SHAP attributions wired into diagnostics so stakeholders see why a prediction moved.</p></article>
+        <article class="system-card" tabindex="0"><h3>Agentic RAG</h3><p>Retrieval routing, multi-agent critique, and grounded assessment with latency SLOs.</p></article>
+        <article class="system-card" tabindex="0"><h3>DQ fail-closed</h3><p>Null / range / referential checks that stop bad batches before training or dashboards.</p></article>
+        <article class="system-card" tabindex="0"><h3>Star-schema BI</h3><p>Fact/dimension modelling for Tableau and enterprise reporting under incremental loads.</p></article>
+      </div>
+      <div class="stack-constellation reveal">
+        <p class="constellation-label">Stack constellation — click to filter work &amp; experience</p>
+        <div class="constellation">
+          <button type="button" data-stack-chip="python">Python</button>
+          <button type="button" data-stack-chip="sql">SQL</button>
+          <button type="button" data-stack-chip="shap">SHAP</button>
+          <button type="button" data-stack-chip="azure">Azure</button>
+          <button type="button" data-stack-chip="gcp">GCP</button>
+          <button type="button" data-stack-chip="rag">RAG</button>
+          <button type="button" data-stack-chip="mlops">MLOps</button>
+          <button type="button" data-stack-chip="tableau">Tableau</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section experience" id="experience">
       <div class="section-head reveal">
         <h2>Experience</h2>
@@ -160,7 +214,7 @@
       </div>
 
       <ol class="timeline">
-        <li class="timeline-item reveal is-live" data-skills="ml data cloud">
+        <li class="timeline-item reveal is-live" data-skills="ml data cloud" data-stack="python sql azure gcp shap">
           <button class="timeline-trigger" type="button" aria-expanded="false">
             <span class="timeline-dot" aria-hidden="true"></span>
             <span class="timeline-meta">
@@ -181,7 +235,7 @@
           </div>
         </li>
 
-        <li class="timeline-item reveal" data-skills="ml data ai">
+        <li class="timeline-item reveal" data-skills="ml data ai" data-stack="python mlops rag">
           <button class="timeline-trigger" type="button" aria-expanded="false">
             <span class="timeline-dot" aria-hidden="true"></span>
             <span class="timeline-meta">
@@ -201,7 +255,7 @@
           </div>
         </li>
 
-        <li class="timeline-item reveal" data-skills="data cloud">
+        <li class="timeline-item reveal" data-skills="data cloud" data-stack="python sql azure tableau">
           <button class="timeline-trigger" type="button" aria-expanded="false">
             <span class="timeline-dot" aria-hidden="true"></span>
             <span class="timeline-meta">
@@ -272,7 +326,7 @@
       <div class="work-group reveal">
         <h3 class="work-group-title"><span>01</span> Capstone &amp; university</h3>
         <div class="project-list">
-          <article class="project" data-skills="ml cloud" data-open="false">
+          <article class="project" data-tilt data-skills="ml cloud" data-stack="shap gan mlops python" data-open="false">
             <button class="project-trigger" type="button" aria-expanded="false">
               <div class="project-visual visual-katabatics" aria-hidden="true">
                 <span class="visual-label">C1 / katabatics</span>
@@ -287,25 +341,24 @@
                 <span class="expand-hint">Expand case study</span>
               </div>
             </button>
-            <div class="project-panel" hidden>
-              <div class="panel-grid">
-                <div>
-                  <h4>Problem</h4>
-                  <p>Downstream classifiers need synthetic tabular cohorts that preserve joint distributions without leaking sensitive records.</p>
-                </div>
-                <div>
-                  <h4>Method</h4>
-                  <p>Modular MLOps framework around CTAB-GAN+ and MedGAN; fidelity scored with Wasserstein-1 distance and Jensen–Shannon divergence against holdout marginals / joints.</p>
-                </div>
-                <div>
-                  <h4>Stack</h4>
-                  <p>Python · GAN training loops · statistical eval suite · reproducible experiment layout</p>
-                </div>
-              </div>
+<div class="project-panel" hidden>
+              <div class="lab-tabs" data-lab-tabs><button type="button" data-tab="overview" class="is-active">Overview</button><button type="button" data-tab="method" class="">Method</button><button type="button" data-tab="metrics" class="">Metrics</button><button type="button" data-tab="arch" class="">Architecture</button><button type="button" data-tab="stack" class="">Stack</button></div>
+              <div class="lab-pane is-active" data-pane="overview"><p>Privacy-preserving synthetic tabular generation with an evaluation harness that refuses to ship cohorts failing fidelity gates.</p><ul class="metric-list"><li>Goal: utility without leakage</li><li>Models: CTAB-GAN+, MedGAN</li><li>Gate: W₁ + JSD vs holdout</li></ul></div><div class="lab-pane" data-pane="method"><p>Extensible MLOps layout: train generative models, sample synthetic frames, score marginal/joint fidelity, emit structured eval reports for experiment compare.</p></div><div class="lab-pane" data-pane="metrics"><table class="metrics-table"><tr><th>Signal</th><th>Target</th></tr><tr><td>Wasserstein-1</td><td>↓ vs real holdout</td></tr><tr><td>Jensen–Shannon</td><td>↓ distributional drift</td></tr><tr><td>Downstream utility</td><td>classifier Δ within tolerance</td></tr></table></div><div class="lab-pane" data-pane="arch"><svg class="arch-svg" viewBox="0 0 640 120" aria-hidden="true">
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0b6b5d"/></marker></defs>
+  <rect x="10" y="35" width="100" height="50" rx="10" fill="#0f6e56"/><text x="60" y="65" text-anchor="middle" fill="#fff" font-size="12">Raw tables</text>
+  <line x1="110" y1="60" x2="150" y2="60" stroke="#0b6b5d" marker-end="url(#arrow)"/>
+  <rect x="150" y="35" width="110" height="50" rx="10" fill="#163d33"/><text x="205" y="65" text-anchor="middle" fill="#fff" font-size="12">CTAB-GAN+</text>
+  <line x1="260" y1="60" x2="300" y2="60" stroke="#0b6b5d" marker-end="url(#arrow)"/>
+  <rect x="300" y="35" width="100" height="50" rx="10" fill="#1f2a26"/><text x="350" y="65" text-anchor="middle" fill="#fff" font-size="12">MedGAN</text>
+  <line x1="400" y1="60" x2="440" y2="60" stroke="#0b6b5d" marker-end="url(#arrow)"/>
+  <rect x="440" y="35" width="90" height="50" rx="10" fill="#0b6b5d"/><text x="485" y="65" text-anchor="middle" fill="#fff" font-size="12">W₁ / JSD</text>
+  <line x1="530" y1="60" x2="560" y2="60" stroke="#0b6b5d" marker-end="url(#arrow)"/>
+  <rect x="560" y="35" width="70" height="50" rx="10" fill="#084d42"/><text x="595" y="65" text-anchor="middle" fill="#fff" font-size="11">Report</text>
+</svg></div><div class="lab-pane" data-pane="stack"><p>Python · GAN training loops · statistical eval suite · reproducible experiment configs</p></div>
             </div>
           </article>
 
-          <article class="project" data-skills="ml cloud ai" data-open="false">
+          <article class="project" data-tilt data-skills="ml cloud ai" data-stack="python rag mlops langchain" data-open="false">
             <button class="project-trigger" type="button" aria-expanded="false">
               <div class="project-visual visual-aaie" aria-hidden="true">
                 <span class="visual-label">C2 / aaie</span>
@@ -320,25 +373,20 @@
                 <span class="expand-hint">Expand case study</span>
               </div>
             </button>
-            <div class="project-panel" hidden>
-              <div class="panel-grid">
-                <div>
-                  <h4>Problem</h4>
-                  <p>Assessment answers must be corpus-grounded; naive single-shot prompting fails on recall, citation fidelity, and latency SLOs.</p>
-                </div>
-                <div>
-                  <h4>Method</h4>
-                  <p>Agentic RAG with retrieval routing and multi-agent critique; benchmarked LLM variants on accuracy vs p50/p95 latency.</p>
-                </div>
-                <div>
-                  <h4>Stack</h4>
-                  <p>LLMs · LangChain · embeddings · vector store · eval harness</p>
-                </div>
-              </div>
+<div class="project-panel" hidden>
+              <div class="lab-tabs" data-lab-tabs><button type="button" data-tab="overview" class="is-active">Overview</button><button type="button" data-tab="method" class="">Method</button><button type="button" data-tab="metrics" class="">Metrics</button><button type="button" data-tab="arch" class="">Architecture</button><button type="button" data-tab="stack" class="">Stack</button></div>
+              <div class="lab-pane is-active" data-pane="overview"><p>Multi-agent RAG assessment system that grounds answers in retrieved context and scores models on accuracy × latency.</p><ul class="metric-list"><li>Routing + critique agents</li><li>Vector retrieval</li><li>A/B model bench</li></ul></div><div class="lab-pane" data-pane="method"><p>Retrieve → draft → critique → judge. Benchmark harness logs accuracy and p50/p95 latency per model for promote/rollback decisions.</p></div><div class="lab-pane" data-pane="metrics"><table class="metrics-table"><tr><th>Metric</th><th>Use</th></tr><tr><td>Answer accuracy</td><td>primary quality</td></tr><tr><td>p50 / p95 latency</td><td>SLO trade-off</td></tr><tr><td>Citation grounding</td><td>hallucination control</td></tr></table></div><div class="lab-pane" data-pane="arch"><svg class="arch-svg" viewBox="0 0 640 120" aria-hidden="true">
+  <rect x="8" y="35" width="90" height="50" rx="10" fill="#1d4e6b"/><text x="53" y="65" text-anchor="middle" fill="#fff" font-size="12">Query</text>
+  <rect x="120" y="35" width="100" height="50" rx="10" fill="#0f2f3f"/><text x="170" y="65" text-anchor="middle" fill="#fff" font-size="12">Retriever</text>
+  <rect x="240" y="35" width="100" height="50" rx="10" fill="#173039"/><text x="290" y="65" text-anchor="middle" fill="#fff" font-size="12">Vector DB</text>
+  <rect x="360" y="35" width="100" height="50" rx="10" fill="#1d4e6b"/><text x="410" y="65" text-anchor="middle" fill="#fff" font-size="12">Agents</text>
+  <rect x="480" y="35" width="70" height="50" rx="10" fill="#0f2f3f"/><text x="515" y="65" text-anchor="middle" fill="#fff" font-size="12">Judge</text>
+  <rect x="570" y="35" width="60" height="50" rx="10" fill="#0b6b5d"/><text x="600" y="65" text-anchor="middle" fill="#fff" font-size="11">Eval</text>
+</svg></div><div class="lab-pane" data-pane="stack"><p>LLMs · LangChain · embeddings · vector DB · eval harness</p></div>
             </div>
           </article>
 
-          <article class="project" data-skills="ml" data-open="false">
+          <article class="project" data-tilt data-skills="ml" data-stack="python shap ml" data-open="false">
             <button class="project-trigger" type="button" aria-expanded="false">
               <div class="project-visual visual-monash" aria-hidden="true">
                 <span class="visual-label">U / monash</span>
@@ -353,21 +401,9 @@
                 <span class="expand-hint">Expand case study</span>
               </div>
             </button>
-            <div class="project-panel" hidden>
-              <div class="panel-grid">
-                <div>
-                  <h4>Problem</h4>
-                  <p>Proteasome-catalyzed splice sites are sparse and biologically noisy; models must be accurate and mechanistically interpretable.</p>
-                </div>
-                <div>
-                  <h4>Method</h4>
-                  <p>Amino-acid / junction encodings, dimensionality reduction, nested CV, hyperparameter search; SHAP + clustering / hypothesis tests for motif structure.</p>
-                </div>
-                <div>
-                  <h4>Outcome</h4>
-                  <p>Interpretable classifiers over 229K+ peptide instances (Monash, Feb–Sep 2025). Full write-up under Academics.</p>
-                </div>
-              </div>
+<div class="project-panel" hidden>
+              <div class="lab-tabs" data-lab-tabs><button type="button" data-tab="overview" class="is-active">Overview</button><button type="button" data-tab="method" class="">Method</button><button type="button" data-tab="metrics" class="">Metrics</button><button type="button" data-tab="arch" class="">Architecture</button><button type="button" data-tab="stack" class="">Stack</button></div>
+              <div class="lab-pane is-active" data-pane="overview"><p>Sequence ML for splice-site classification with interpretability as a first-class requirement — not an afterthought dashboard.</p><p><button type="button" class="btn btn-secondary" data-monash-open>Open research brief</button></p></div><div class="lab-pane" data-pane="method"><p>Feature engineering on amino-acid / junction contexts, PCA/t-SNE exploration, nested CV across RF/SVM/LR, SHAP attributions, clustering + hypothesis tests on splice-type structure.</p></div><div class="lab-pane" data-pane="metrics"><table class="metrics-table"><tr><th>Artifact</th><th>Detail</th></tr><tr><td>Instances</td><td>229K+ peptides</td></tr><tr><td>Models</td><td>RF · SVM · LR</td></tr><tr><td>Explainability</td><td>SHAP feature ranks</td></tr></table></div><div class="lab-pane" data-pane="arch"><p class="arch-note">Feature store → classifiers → SHAP → statistical diagnostics. See research brief for the full method narrative.</p></div><div class="lab-pane" data-pane="stack"><p>scikit-learn · SHAP · NumPy/Pandas · scientific visualisation</p></div>
             </div>
           </article>
         </div>
@@ -376,7 +412,7 @@
       <div class="work-group reveal">
         <h3 class="work-group-title"><span>02</span> Personal projects</h3>
         <div class="project-list">
-          <article class="project" data-skills="data cloud" data-open="false">
+          <article class="project" data-tilt data-skills="data cloud" data-stack="python gcp sql" data-open="false">
             <button class="project-trigger" type="button" aria-expanded="false">
               <div class="project-visual visual-gcp" aria-hidden="true">
                 <span class="visual-label">P1 / gcp</span>
@@ -391,25 +427,18 @@
                 <span class="expand-hint">Expand case study</span>
               </div>
             </button>
-            <div class="project-panel" hidden>
-              <div class="panel-grid">
-                <div>
-                  <h4>Problem</h4>
-                  <p>Raw GCS objects need a reliable, scalable path into typed BigQuery tables for analytics.</p>
-                </div>
-                <div>
-                  <h4>Method</h4>
-                  <p>Apache Beam pipeline on Dataflow: extract from GCS, transform / validate records, load into BigQuery with warehouse-friendly schemas.</p>
-                </div>
-                <div>
-                  <h4>Link</h4>
-                  <p><a href="https://github.com/KhushiChoubey26/ETL-Pipeline-in-GCP-Loading-GCS-Data-to-Bigquery-via-Dataflow" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
-                </div>
-              </div>
+<div class="project-panel" hidden>
+              <div class="lab-tabs" data-lab-tabs><button type="button" data-tab="overview" class="is-active">Overview</button><button type="button" data-tab="method" class="">Method</button><button type="button" data-tab="metrics" class="">Metrics</button><button type="button" data-tab="arch" class="">Architecture</button><button type="button" data-tab="stack" class="">Stack</button></div>
+              <div class="lab-pane is-active" data-pane="overview"><p>Batch ETL path from object storage into analytical warehouse tables with validation in-flight.</p><p><a href="https://github.com/KhushiChoubey26/ETL-Pipeline-in-GCP-Loading-GCS-Data-to-Bigquery-via-Dataflow" target="_blank" rel="noopener noreferrer">GitHub repo →</a></p></div><div class="lab-pane" data-pane="method"><p>Apache Beam on Dataflow: GCS extract → transform/validate → BigQuery load with typed schemas for downstream BI.</p></div><div class="lab-pane" data-pane="metrics"><table class="metrics-table"><tr><th>Layer</th><th>Tech</th></tr><tr><td>Ingress</td><td>GCS</td></tr><tr><td>Compute</td><td>Dataflow / Beam</td></tr><tr><td>Warehouse</td><td>BigQuery</td></tr></table></div><div class="lab-pane" data-pane="arch"><svg class="arch-svg" viewBox="0 0 640 120" aria-hidden="true">
+  <rect x="20" y="35" width="80" height="50" rx="10" fill="#2f5d8a"/><text x="60" y="65" text-anchor="middle" fill="#fff" font-size="12">GCS</text>
+  <rect x="140" y="35" width="120" height="50" rx="10" fill="#1a334d"/><text x="200" y="65" text-anchor="middle" fill="#fff" font-size="12">Dataflow</text>
+  <rect x="300" y="35" width="110" height="50" rx="10" fill="#152433"/><text x="355" y="65" text-anchor="middle" fill="#fff" font-size="12">Transform</text>
+  <rect x="450" y="35" width="110" height="50" rx="10" fill="#2f5d8a"/><text x="505" y="65" text-anchor="middle" fill="#fff" font-size="12">BigQuery</text>
+</svg></div><div class="lab-pane" data-pane="stack"><p>GCP · Apache Beam · Dataflow · BigQuery · Python</p></div>
             </div>
           </article>
 
-          <article class="project" data-skills="ml" data-open="false">
+          <article class="project" data-tilt data-skills="ml" data-stack="python ml" data-open="false">
             <button class="project-trigger" type="button" aria-expanded="false">
               <div class="project-visual visual-crypto" aria-hidden="true">
                 <span class="visual-label">P2 / moea</span>
@@ -442,6 +471,59 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+
+    <section class="section labs" id="labs">
+      <div class="section-head reveal">
+        <h2>Interactive labs</h2>
+        <p class="section-kicker"><code>// toy controls · not production data</code></p>
+      </div>
+      <div class="labs-grid">
+        <article class="lab-card reveal lab-shell">
+          <h3>Synthetic fidelity gate</h3>
+          <p>Tune W₁ and JSD. Watch the fidelity score respond — the same class of gate used in KATABATICS-style eval.</p>
+          <label>Wasserstein-1 <input type="range" min="0" max="1" step="0.01" value="0.25" data-demo-w1></label>
+          <label>Jensen–Shannon <input type="range" min="0" max="1" step="0.01" value="0.18" data-demo-jsd></label>
+          <div class="fidelity-row">
+            <strong data-demo-fidelity>0/100</strong>
+            <div class="fidelity-track"><span data-demo-fidelity-bar></span></div>
+          </div>
+        </article>
+        <article class="lab-card reveal lab-shell">
+          <h3>RAG accuracy × latency</h3>
+          <p>Scrub the trade-off surface used when benchmarking agentic RAG candidates.</p>
+          <label>Accuracy % <input type="range" min="50" max="98" value="86" data-demo-acc></label>
+          <label>p95 latency ms <input type="range" min="80" max="900" value="240" data-demo-lat></label>
+          <p class="rag-out" data-demo-rag-out></p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section scrub reveal" id="aaie-story" data-scrub>
+      <div class="section-head">
+        <h2>AAIE · scroll story</h2>
+        <p class="section-kicker"><code>// scrub the pipeline as you scroll</code></p>
+      </div>
+      <div class="scrub-track"><span data-scrub-fill></span></div>
+      <ol class="scrub-steps">
+        <li data-scrub-step class="is-active"><strong>01 Problem</strong><span>Ungrounded LLM answers fail assessment SLOs.</span></li>
+        <li data-scrub-step><strong>02 Retrieve</strong><span>Embed query → vector search → context pack.</span></li>
+        <li data-scrub-step><strong>03 Agents</strong><span>Draft + critique agents negotiate a grounded answer.</span></li>
+        <li data-scrub-step><strong>04 Benchmark</strong><span>Score accuracy vs p50/p95 latency across models.</span></li>
+      </ol>
+    </section>
+
+
+    <section class="section github-live" id="github-live">
+      <div class="section-head reveal">
+        <h2>GitHub live</h2>
+        <p class="section-kicker"><code>// public repos · sorted by update</code></p>
+      </div>
+      <div class="gh-grid reveal" data-github-live>
+        <p class="gh-fallback">Loading repositories…</p>
       </div>
     </section>
 
@@ -525,7 +607,7 @@
             <a href="./assets/cv/Khushi_Choubey_CV.pdf" download="Khushi_Choubey_CV.pdf">CV</a>
           </div>
           <p class="contact-note">Messages submit directly to my inbox. No mail app required.</p>
-          <p class="kbd-hint">Tip: press <kbd>g</kbd> then <kbd>e</kbd> for experience, <kbd>g</kbd> <kbd>w</kbd> for work, <kbd>g</kbd> <kbd>c</kbd> for contact</p>
+          <p class="kbd-hint">Tip: <kbd>⌘K</kbd> command palette · <kbd>g</kbd><kbd>e</kbd> experience · <kbd>g</kbd><kbd>w</kbd> work · <kbd>g</kbd><kbd>c</kbd> contact</p>
         </div>
         <form class="contact-form" data-form>
           <label>
@@ -553,7 +635,27 @@
     <p>© <span data-year></span> Khushi Choubey · built with intent</p>
   </footer>
 
-  <script src="./assets/js/main.js?v=3"></script>
-  <script src="./assets/js/contact-form.js?v=3"></script>
+
+  <div class="modal" data-monash-modal hidden>
+    <div class="modal-panel" role="dialog" aria-label="Monash research brief">
+      <button type="button" class="modal-close" data-monash-close aria-label="Close">×</button>
+      <p class="eyebrow">Research brief</p>
+      <h2>Peptide splicing prediction · Monash</h2>
+      <p>End-to-end supervised learning over 229K+ peptide instances for proteasome-catalyzed splice-site classification.</p>
+      <h3>Method</h3>
+      <ul>
+        <li>Sequence + junction feature engineering with dimensionality reduction (PCA / t-SNE).</li>
+        <li>Nested cross-validation across Random Forest, SVM, and logistic regression.</li>
+        <li>SHAP attributions for mechanistic interpretability of motif drivers.</li>
+        <li>Clustering and hypothesis tests on splice-type structure.</li>
+      </ul>
+      <h3>Why it matters</h3>
+      <p>Accuracy without interpretability is insufficient in medical AI — this brief emphasises explainable sequence determinants, not black-box scores alone.</p>
+    </div>
+  </div>
+
+  <script src="./assets/js/main.js?v=4"></script>
+  <script src="./assets/js/enhancements.js?v=4"></script>
+  <script src="./assets/js/contact-form.js?v=4"></script>
 </body>
 </html>
