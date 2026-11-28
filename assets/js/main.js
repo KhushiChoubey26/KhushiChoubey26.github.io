@@ -184,7 +184,7 @@
   }
 
   /* Active nav */
-  const sections = ["systems", "experience", "work", "aaie-story", "skills", "contact"]
+  const sections = ["experience", "work", "skills", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = document.querySelectorAll(".nav a");
@@ -434,7 +434,7 @@
       return;
     }
     if (!pendingG) return;
-    const map = { w: "#work", e: "#experience", s: "#skills", c: "#contact", y: "#systems", a: "#aaie-story", t: "#top" };
+    const map = { w: "#work", e: "#experience", s: "#skills", c: "#contact", t: "#top" };
     const target = map[e.key];
     if (target) {
       document.querySelector(target)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=5">
+  <link rel="stylesheet" href="./assets/css/style.css?v=6">
 </head>
 <body>
 
@@ -65,8 +65,9 @@
     </div>
     <div class="header-controls">
       <button type="button" class="icon-btn" data-palette-open title="Command palette (⌘K)">⌘K</button>
-      <button type="button" class="icon-btn" data-theme-toggle title="Toggle theme">Theme</button>
-      <button type="button" class="icon-btn" data-sound-toggle aria-pressed="false" title="UI sound off by default">Sound</button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+        <span class="theme-toggle-orb" aria-hidden="true"></span>
+      </button>
     </div>
     <a class="btn btn-ghost header-cv" href="./assets/cv/Khushi_Choubey_CV.pdf" download="Khushi_Choubey_CV.pdf">CV</a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
@@ -178,34 +179,6 @@
       </div>
     </section>
 
-
-    <section class="section systems" id="systems">
-      <div class="section-head reveal">
-        <h2>Systems I’ve operated</h2>
-        <p class="section-kicker"><code>// inventory · hover for detail</code></p>
-      </div>
-      <div class="systems-grid reveal">
-        <article class="system-card" tabindex="0"><h3>ELT contracts</h3><p>Azure ADF / Data Lake Gen2 and GCP Dataflow paths with schema validation before warehouse loads.</p></article>
-        <article class="system-card" tabindex="0"><h3>Model eval harnesses</h3><p>Cross-validation, fidelity gates (W₁ / JSD), and accuracy–latency benches before promote.</p></article>
-        <article class="system-card" tabindex="0"><h3>Explainability hooks</h3><p>SHAP attributions wired into diagnostics so stakeholders see why a prediction moved.</p></article>
-        <article class="system-card" tabindex="0"><h3>Agentic RAG</h3><p>Retrieval routing, multi-agent critique, and grounded assessment with latency SLOs.</p></article>
-        <article class="system-card" tabindex="0"><h3>DQ fail-closed</h3><p>Null / range / referential checks that stop bad batches before training or dashboards.</p></article>
-        <article class="system-card" tabindex="0"><h3>Star-schema BI</h3><p>Fact/dimension modelling for Tableau and enterprise reporting under incremental loads.</p></article>
-      </div>
-      <div class="stack-constellation reveal">
-        <p class="constellation-label">Stack constellation — click to filter work &amp; experience</p>
-        <div class="constellation">
-          <button type="button" data-stack-chip="python">Python</button>
-          <button type="button" data-stack-chip="sql">SQL</button>
-          <button type="button" data-stack-chip="shap">SHAP</button>
-          <button type="button" data-stack-chip="azure">Azure</button>
-          <button type="button" data-stack-chip="gcp">GCP</button>
-          <button type="button" data-stack-chip="rag">RAG</button>
-          <button type="button" data-stack-chip="mlops">MLOps</button>
-          <button type="button" data-stack-chip="tableau">Tableau</button>
-        </div>
-      </div>
-    </section>
 
     <section class="section experience" id="experience">
       <div class="section-head reveal">
@@ -500,20 +473,6 @@
     </section>
 
 
-    <section class="section scrub reveal" id="aaie-story" data-scrub>
-      <div class="section-head">
-        <h2>AAIE · scroll story</h2>
-        <p class="section-kicker"><code>// scrub the pipeline as you scroll</code></p>
-      </div>
-      <div class="scrub-track"><span data-scrub-fill></span></div>
-      <ol class="scrub-steps">
-        <li data-scrub-step class="is-active"><strong>01 Problem</strong><span>Ungrounded LLM answers fail assessment SLOs.</span></li>
-        <li data-scrub-step><strong>02 Retrieve</strong><span>Embed query → vector search → context pack.</span></li>
-        <li data-scrub-step><strong>03 Agents</strong><span>Draft + critique agents negotiate a grounded answer.</span></li>
-        <li data-scrub-step><strong>04 Benchmark</strong><span>Score accuracy vs p50/p95 latency across models.</span></li>
-      </ol>
-    </section>
-
     <section class="section skills" id="skills">
       <div class="section-head reveal">
         <h2>Skills</h2>
@@ -641,8 +600,8 @@
     </div>
   </div>
 
-  <script src="./assets/js/main.js?v=5"></script>
-  <script src="./assets/js/enhancements.js?v=5"></script>
-  <script src="./assets/js/contact-form.js?v=5"></script>
+  <script src="./assets/js/main.js?v=6"></script>
+  <script src="./assets/js/enhancements.js?v=6"></script>
+  <script src="./assets/js/contact-form.js?v=6"></script>
 </body>
 </html>

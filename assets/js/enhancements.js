@@ -13,42 +13,7 @@
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     localStorage.setItem("kc-theme", next);
-    playClick();
   });
-
-  /* ---------- Optional sound (off by default) ---------- */
-  let soundOn = localStorage.getItem("kc-sound") === "1";
-  const soundBtn = document.querySelector("[data-sound-toggle]");
-  const syncSoundBtn = () => {
-    if (soundBtn) soundBtn.setAttribute("aria-pressed", String(soundOn));
-  };
-  syncSoundBtn();
-  soundBtn?.addEventListener("click", () => {
-    soundOn = !soundOn;
-    localStorage.setItem("kc-sound", soundOn ? "1" : "0");
-    syncSoundBtn();
-    playClick();
-  });
-
-  let audioCtx;
-  function playClick() {
-    if (!soundOn || reduceMotion) return;
-    try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = "sine";
-      o.frequency.value = 640;
-      g.gain.value = 0.03;
-      o.connect(g);
-      g.connect(audioCtx.destination);
-      o.start();
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
-      o.stop(audioCtx.currentTime + 0.09);
-    } catch (_) {
-      /* ignore */
-    }
-  }
 
   /* ---------- Boot sequence ---------- */
   const boot = document.querySelector("[data-boot]");
@@ -84,16 +49,13 @@
   const commands = [
     { label: "Go to Experience", href: "#experience", keys: "experience role job" },
     { label: "Go to Selected work", href: "#work", keys: "work projects case" },
-    { label: "Go to Systems", href: "#systems", keys: "systems operated" },
     { label: "Go to Skills", href: "#skills", keys: "skills radar" },
-    { label: "Go to AAIE story", href: "#aaie-story", keys: "aaie scrub story" },
     { label: "Go to Academics", href: "#education", keys: "education research monash" },
     { label: "Go to Contact", href: "#contact", keys: "contact email" },
     { label: "Download CV", href: "./assets/cv/Khushi_Choubey_CV.pdf", keys: "cv resume pdf", external: true },
     { label: "Open LinkedIn", href: "https://www.linkedin.com/in/khushi-rajendra-choubey-b70469197/", keys: "linkedin", external: true },
     { label: "Open GitHub profile", href: "https://github.com/KhushiChoubey26", keys: "github profile", external: true },
     { label: "Toggle theme", action: "theme", keys: "dark light theme" },
-    { label: "Toggle UI sound", action: "sound", keys: "sound click" },
   ];
 
   const openPalette = () => {
@@ -101,7 +63,6 @@
     palette.hidden = false;
     renderPalette("");
     paletteInput?.focus();
-    playClick();
   };
   const closePalette = () => {
     if (!palette) return;
@@ -128,13 +89,11 @@
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === "theme") themeBtn?.click();
-    else if (action === "sound") soundBtn?.click();
     else if (btn.dataset.href) {
       if (btn.dataset.external === "1") window.open(btn.dataset.href, "_blank", "noopener,noreferrer");
       else document.querySelector(btn.dataset.href)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     }
     closePalette();
-    playClick();
   };
 
   document.querySelector("[data-palette-open]")?.addEventListener("click", openPalette);
@@ -144,7 +103,11 @@
       if (palette?.hidden === false) closePalette();
       else openPalette();
     }
-    if (e.key === "Escape") closePalette();
+    if (e.key === "Escape") {
+      closePalette();
+      const monash = document.querySelector("[data-monash-modal]");
+      if (monash && !monash.hidden) monash.hidden = true;
+    }
   });
   palette?.addEventListener("click", (e) => {
     if (e.target === palette) closePalette();
@@ -159,26 +122,6 @@
   paletteList?.addEventListener("click", (e) => {
     const btn = e.target.closest(".palette-item");
     runPaletteItem(btn);
-  });
-
-  /* ---------- Stack constellation filter ---------- */
-  document.querySelectorAll("[data-stack-chip]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const key = chip.dataset.stackChip;
-      const active = chip.classList.toggle("is-active");
-      document.querySelectorAll("[data-stack-chip]").forEach((c) => {
-        if (c !== chip) c.classList.remove("is-active");
-      });
-      document.querySelectorAll("[data-skills], [data-stack]").forEach((el) => {
-        if (!active) {
-          el.classList.remove("is-dimmed");
-          return;
-        }
-        const hay = `${el.dataset.skills || ""} ${el.dataset.stack || ""}`.toLowerCase();
-        el.classList.toggle("is-dimmed", !hay.includes(key.toLowerCase()));
-      });
-      playClick();
-    });
   });
 
   /* ---------- Card tilt ---------- */
@@ -196,32 +139,12 @@
     });
   }
 
-  /* ---------- Scroll-scrub AAIE story ---------- */
-  const scrub = document.querySelector("[data-scrub]");
-  const scrubSteps = document.querySelectorAll("[data-scrub-step]");
-  const scrubFill = document.querySelector("[data-scrub-fill]");
-  if (scrub && scrubSteps.length && !reduceMotion) {
-    const onScroll = () => {
-      const rect = scrub.getBoundingClientRect();
-      const view = window.innerHeight;
-      const start = view * 0.75;
-      const end = -rect.height + view * 0.25;
-      const t = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-      if (scrubFill) scrubFill.style.width = `${t * 100}%`;
-      const idx = Math.min(scrubSteps.length - 1, Math.floor(t * scrubSteps.length));
-      scrubSteps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
   /* ---------- Monash research modal ---------- */
   const monashModal = document.querySelector("[data-monash-modal]");
   document.querySelectorAll("[data-monash-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!monashModal) return;
       monashModal.hidden = false;
-      playClick();
     });
   });
   monashModal?.querySelector("[data-monash-close]")?.addEventListener("click", () => {
@@ -229,10 +152,5 @@
   });
   monashModal?.addEventListener("click", (e) => {
     if (e.target === monashModal) monashModal.hidden = true;
-  });
-
-  /* Click sound on expands */
-  document.querySelectorAll(".project-trigger, .timeline-trigger, .chip").forEach((el) => {
-    el.addEventListener("click", () => playClick());
   });
 })();

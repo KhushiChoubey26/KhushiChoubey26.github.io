@@ -1497,10 +1497,41 @@ main {
   font-weight: 600;
 }
 
-.icon-btn:hover,
-.icon-btn[aria-pressed="true"] {
+.icon-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.theme-toggle {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle-orb {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #f6e7b4, #d4a017 55%, #8a5a10);
+  box-shadow: inset -2px -1px 0 rgba(0, 0, 0, 0.12);
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme="dark"] .theme-toggle-orb {
+  background: radial-gradient(circle at 35% 30%, #f2f5f8, #c5d0db 45%, #6b7c8c);
+  box-shadow: inset -3px -1px 0 1px #10181c;
+  transform: scale(0.92);
 }
 
 @media (min-width: 860px) {
