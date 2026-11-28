@@ -57,10 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error(data.message || "Send failed");
       }
 
-      setStatus(
-        "success",
-        "Message sent. I’ll get back to you soon. (First-time setup: check your inbox once to confirm FormSubmit.)"
-      );
+      setStatus("success", "Message sent. I’ll get back to you soon.");
       form.reset();
     } catch (err) {
       setStatus(

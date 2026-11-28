@@ -762,8 +762,31 @@ main {
 .visual-katabatics { background: linear-gradient(145deg, #0f6e56, #163d33 55%, #1f2a26); }
 .visual-aaie { background: linear-gradient(145deg, #1d4e6b, #0f2f3f 50%, #173039); }
 .visual-monash { background: linear-gradient(145deg, #6b3f55, #3d2433 55%, #241820); }
-.visual-blunomy { background: linear-gradient(145deg, #8a6a2f, #4a3a1c 50%, #2a2416); }
 .visual-gcp { background: linear-gradient(145deg, #2f5d8a, #1a334d 55%, #152433); }
+.visual-crypto { background: linear-gradient(145deg, #3d4a2a, #1f2618 55%, #141810); }
+
+.work-group {
+  margin-bottom: 2.5rem;
+}
+
+.work-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.work-group-title span {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
 
 .project-summary {
   padding: 1.35rem 1.5rem 1.5rem;

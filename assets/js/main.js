@@ -31,10 +31,10 @@
   /* Typed hero line */
   const typedEl = document.querySelector("[data-typed]");
   const phrases = [
-    "forecasting bushfire ignition risk",
-    "building agentic RAG systems",
     "shipping explainable ML pipelines",
-    "turning messy data into decisions",
+    "building agentic RAG evaluation harnesses",
+    "orchestrating Azure / GCP ELT systems",
+    "instrumenting SHAP-backed model diagnostics",
   ];
   if (typedEl) {
     let pi = 0;
