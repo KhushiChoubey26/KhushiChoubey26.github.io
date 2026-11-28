@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=6">
+  <link rel="stylesheet" href="./assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -24,18 +24,11 @@
       <p class="boot-title">mounting portfolio…</p>
       <p data-boot-line>loading identity graph</p>
       <p data-boot-line>hydrating case studies</p>
-      <p data-boot-line>attaching command palette · ⌘K</p>
+      <p data-boot-line>wiring interactions</p>
       <button type="button" class="btn btn-ghost" data-boot-skip>Skip</button>
     </div>
   </div>
 
-  <div class="palette" data-palette hidden>
-    <div class="palette-panel" role="dialog" aria-label="Command palette">
-      <input type="search" data-palette-input placeholder="Jump to section, CV, GitHub…" autocomplete="off">
-      <div class="palette-list" data-palette-list></div>
-      <p class="palette-hint">Enter to run · Esc to close · ⌘K / Ctrl+K</p>
-    </div>
-  </div>
   <canvas id="net-canvas" aria-hidden="true"></canvas>
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
@@ -64,7 +57,6 @@
       <a href="https://github.com/KhushiChoubey26" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
     </div>
     <div class="header-controls">
-      <button type="button" class="icon-btn" data-palette-open title="Command palette (⌘K)">⌘K</button>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
         <span class="theme-toggle-orb" aria-hidden="true"></span>
       </button>
@@ -553,7 +545,7 @@
             <a href="./assets/cv/Khushi_Choubey_CV.pdf" download="Khushi_Choubey_CV.pdf">CV</a>
           </div>
           <p class="contact-note">Messages submit directly to my inbox. No mail app required.</p>
-          <p class="kbd-hint">Tip: <kbd>⌘K</kbd> command palette · <kbd>g</kbd><kbd>e</kbd> experience · <kbd>g</kbd><kbd>w</kbd> work · <kbd>g</kbd><kbd>c</kbd> contact</p>
+          <p class="kbd-hint">Tip: <kbd>g</kbd><kbd>e</kbd> experience · <kbd>g</kbd><kbd>w</kbd> work · <kbd>g</kbd><kbd>c</kbd> contact</p>
         </div>
         <form class="contact-form" data-form>
           <label>
@@ -600,8 +592,8 @@
     </div>
   </div>
 
-  <script src="./assets/js/main.js?v=6"></script>
-  <script src="./assets/js/enhancements.js?v=6"></script>
-  <script src="./assets/js/contact-form.js?v=6"></script>
+  <script src="./assets/js/main.js?v=7"></script>
+  <script src="./assets/js/enhancements.js?v=7"></script>
+  <script src="./assets/js/contact-form.js?v=7"></script>
 </body>
 </html>
