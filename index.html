@@ -157,11 +157,13 @@
             <span class="timeline-dates">Jan 2026 – Present</span>
           </button>
           <div class="timeline-panel" hidden>
+            <p class="role-blurb">Own modelling and data reliability for operational analytics — from raw multi-system feeds to production estimates used in planning.</p>
             <ul>
-              <li>Implemented supervised and time-series predictive models over heterogeneous operational datasets, producing calibrated risk / rate estimates for planning workloads.</li>
-              <li>Designed multi-source ingestion and feature-assembly pipelines with schema normalisation as new customer and system feeds were onboarded.</li>
-              <li>Debugged distribution shift and temporal artefacts (missing timestamps, block-loaded histories) that biased forecasts; restored accuracy via targeted data repairs.</li>
-              <li>Shipped automated validation and DQ checks (null / range / referential integrity) upstream of analytical and model outputs.</li>
+              <li>Designed and trained predictive / time-series models on messy, multi-granularity operational data; produced estimate surfaces that planning teams could consume without manual spreadsheet reconciliation.</li>
+              <li>Stood up analytical pipelines that join customer, asset, and telemetry-style sources: mapping dictionaries, type coercion, and incremental loads so newly onboarded feeds plugged into the same feature path.</li>
+              <li>Root-caused systematic forecast bias to temporal defects (block-loaded histories, missing or duplicated timestamps, silent gaps); rebuilt history windows and re-fit so holdout error tracked the live regime again.</li>
+              <li>Instrumented pre-model data contracts — null / range / uniqueness / referential checks — so broken batches fail closed before they poison training sets or dashboards.</li>
+              <li>Partnered with domain stakeholders to translate model outputs into decision-ready views, documenting assumptions, confidence bands, and known failure modes.</li>
             </ul>
           </div>
         </li>
@@ -176,10 +178,12 @@
             <span class="timeline-dates">Sep 2025 – Jan 2026</span>
           </button>
           <div class="timeline-panel" hidden>
+            <p class="role-blurb">ML infrastructure for personalisation — pipelines, feedback loops, and evaluation gates around recommendation models.</p>
             <ul>
-              <li>Built feature and event pipelines backing real-time recommendation / personalisation models with iterative offline–online evaluation.</li>
-              <li>Implemented feedback capture and processing so candidate model changes could be scored before production promotion.</li>
-              <li>Ran engagement analytics to quantify exploration–exploitation trade-offs and feed optimisation recommendations to product.</li>
+              <li>Engineered feature and event pipelines that streamed behavioural signals into real-time recommendation / personalisation models, keeping training and serving schemas aligned.</li>
+              <li>Built a feedback capture path (impressions, clicks, outcomes) so candidate algorithm changes could be scored offline against live traffic proxies before promotion.</li>
+              <li>Ran engagement analyses that separated exploration noise from true lift; packaged findings into concrete ranking / policy tweaks for the product team.</li>
+              <li>Tightened the iterate–evaluate cycle with reproducible experiment configs and clear promote / rollback criteria for model versions.</li>
             </ul>
           </div>
         </li>
@@ -194,9 +198,13 @@
             <span class="timeline-dates">Sep 2024 – Aug 2025</span>
           </button>
           <div class="timeline-panel" hidden>
+            <p class="role-blurb">Cloud data platform work on Azure — ELT, modelling, and trustworthy reporting for procurement analytics.</p>
             <ul>
-              <li>Orchestrated Azure Data Factory + Data Lake Gen2 ELT with T-SQL / Python transforms over large procurement fact tables.</li>
-              <li>Automated schema management and validation; modelled star schemas powering enterprise BI and Tableau reporting.</li>
+              <li>Authored Azure Data Factory pipelines landing supplier and procurement data into Data Lake Gen2, then into curated Azure SQL layers with T-SQL and Python (pandas / NumPy) transforms.</li>
+              <li>Harmonised thousands of product rows across suppliers via mapping dictionaries, classification rules, and integrity checks so category-level metrics stayed comparable.</li>
+              <li>Designed star-schema fact / dimension models with indexing and incremental load patterns tuned for BI query latency.</li>
+              <li>Automated schema drift detection and validation workflows so reporting tables stayed consistent as source systems changed.</li>
+              <li>Published Tableau dashboards for cost variance, supplier compliance, and category savings — replacing ad-hoc extracts with governed, refreshable views.</li>
             </ul>
           </div>
         </li>
@@ -211,8 +219,11 @@
             <span class="timeline-dates">Sep 2022 – Dec 2022</span>
           </button>
           <div class="timeline-panel" hidden>
+            <p class="role-blurb">Scraping-to-model path for educational data — extraction quality first, then usable feature space.</p>
             <ul>
-              <li>Automated extraction + preprocessing for 10,000+ records at 95% extraction accuracy; engineered features for high-dimensional educational datasets.</li>
+              <li>Built Python extraction and cleaning pipelines over 10,000+ web records, hitting ~95% extraction accuracy with structured validation on parse failures.</li>
+              <li>Designed preprocessing and feature-engineering workflows for high-dimensional educational tables (encoding, scaling, sparsity handling) so downstream classifiers stayed stable.</li>
+              <li>Documented pipeline steps and failure modes so the team could re-run and extend scrapers without silent data loss.</li>
             </ul>
           </div>
         </li>
@@ -227,8 +238,12 @@
             <span class="timeline-dates">May 2022 – Aug 2022</span>
           </button>
           <div class="timeline-panel" hidden>
+            <p class="role-blurb">Analytics engineering for interior / project operations — SQL performance and presentation-ready Tableau.</p>
             <ul>
-              <li>Rewrote large-scale SQL and Tableau surfaces — +20% data accuracy, −30% manual reporting cycle time.</li>
+              <li>Rewrote heavy SQL workloads (joins, aggregations, filters) to cut report runtime and reduce inconsistent row counts across exports.</li>
+              <li>Built Tableau dashboards for behaviour and project metrics that stakeholders could refresh without analyst babysitting.</li>
+              <li>Lifted measured data accuracy ~20% and cut manual reporting effort ~30% by centralising logic in queries instead of spreadsheet post-processing.</li>
+              <li>Supported market / vendor analyses that informed project planning and engagement experiments.</li>
             </ul>
           </div>
         </li>
